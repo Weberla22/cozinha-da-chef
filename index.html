@@ -35,7 +35,9 @@ details[open] .plus{transform:rotate(45deg)}
 .bn .bk-t{font-size:3.3cqw;color:#1F3D2B}
 .bn .em{font-size:6.2cqw;line-height:1}
 .bn .sm{font-size:1.9cqw;font-weight:700;color:#A5410F;margin:auto 0 0}
-@media (max-width:860px){.hero-art{order:-1}.hero-sec{padding-top:28px!important;gap:28px!important}}
+.hero-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"top art" "bottom art";column-gap:48px;row-gap:22px;align-items:center}
+.hero-top{grid-area:top;align-self:end}.hero-bottom{grid-area:bottom;align-self:start}.hero-art{grid-area:art}
+@media (max-width:860px){.hero-sec{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "art" "bottom";padding-top:36px!important;row-gap:26px}}
 </style>
 <style>html{scroll-behavior:smooth}</style>
 </head>
@@ -60,10 +62,12 @@ details[open] .plus{transform:rotate(45deg)}
 
 <!-- HERO -->
 <div style="background: linear-gradient(165deg, #F9E2C2 0%, #FBF1E0 55%, #FBF6EC 100%)">
-<section class="wrap hero-sec" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 64px; padding-bottom: 72px">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<section class="wrap hero-sec" style="padding-top: 64px; padding-bottom: 72px">
+<div class="hero-top" style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #EFE4CF; color: #1F3D2B; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px">E-book digital em PDF · acesso logo após o pagamento</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.03em; color: #1F3D2B">200 receitas para Air Fryer, do café da manhã à ceia de Natal</h1>
+</div>
+<div class="hero-bottom" style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; font-size: 19px; color: #3D3D37; max-width: 560px">Receitas completas, com quantidade, temperatura, tempo e passo a passo. Mais cardápio de 30 dias, lista de compras pronta e guia de congelamento.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#conteudo" class="btn btn-main">Quero conhecer o livro</a>
@@ -75,7 +79,7 @@ details[open] .plus{transform:rotate(45deg)}
 <li style="display: flex; align-items: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C24E17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Pagamento único</li>
 </ul>
 </div>
-<div class="hero-art" style="flex: 1 1 440px; min-width: 0; display: flex; justify-content: center">
+<div class="hero-art" style="min-width: 0; display: flex; justify-content: center">
 <div class="kit" role="img" aria-label="O livro 200 receitas para Air Fryer com o Especial de Natal e os 3 bônus">
 <!-- livro esquerdo: Natal -->
 <div class="bk" style="left: 0; top: 10%; width: 35%; height: 54%; background: #8E2A1E; color: #FFF6EA; padding: 3.4cqw 10cqw 3cqw 3.6cqw; transform: rotate(-5deg); display: flex; flex-direction: column; gap: 1.8cqw">
