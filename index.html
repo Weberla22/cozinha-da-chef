@@ -37,6 +37,27 @@ details[open] .plus{transform:rotate(45deg)}
 .bn .sm{font-size:1.9cqw;font-weight:700;color:#A5410F;margin:auto 0 0}
 .hero-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"top art" "bottom art";column-gap:48px;row-gap:22px;align-items:center}
 .hero-top{grid-area:top;align-self:end}.hero-bottom{grid-area:bottom;align-self:start}.hero-art{grid-area:art}
+.bx{background:#FBF6EC;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.28);transition:transform .25s ease,box-shadow .25s ease}
+.bx:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(0,0,0,.35)}
+.bx-head{position:relative;background:linear-gradient(120deg,#C24E17 0%,#E07B2E 45%,#F2A65A 50%,#E07B2E 55%,#C24E17 100%);background-size:250% 100%;animation:shine 6s linear infinite;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bx-emo{font-size:46px;line-height:1;display:inline-block;animation:floaty 3.2s ease-in-out infinite}
+.bx:nth-child(2) .bx-emo{animation-delay:.5s}.bx:nth-child(3) .bx-emo{animation-delay:1s}
+.bx-prev{background:#fff;border:1px solid #EADBC2;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:#33332E}
+.bx-row{display:flex;gap:8px;align-items:flex-start;line-height:1.3}
+.bx-tag{flex:none;background:#1F3D2B;color:#FBF6EC;font-weight:800;font-size:11px;border-radius:6px;padding:3px 6px;min-width:34px;text-align:center}
+.bx-chk{flex:none;width:17px;height:17px;border:2px solid #1E7A3C;border-radius:5px;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}
+.bx-chk.on{background:#1E7A3C;animation:tick 2.4s ease-in-out infinite}
+.reveal{animation:none}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-4deg)}}
+@keyframes tick{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.25)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,166,90,.55)}50%{box-shadow:0 0 0 12px rgba(242,166,90,0)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bx-head,.bx-emo,.bx-chk.on,.pulse,.reveal{animation:none!important}.bx:hover{transform:none}}
+.sticky-cta{display:none}
+@media (max-width:860px){.sticky-cta{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,246,236,.96);box-shadow:0 -6px 20px rgba(31,61,43,.15)}footer{padding-bottom:76px}}
 @media (max-width:860px){.hero-sec{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "art" "bottom";padding-top:36px!important;row-gap:26px}}
 </style>
 <style>html{scroll-behavior:smooth}</style>
@@ -289,6 +310,7 @@ details[open] .plus{transform:rotate(45deg)}
 <p style="margin: 0 28px 24px; padding: 14px 16px; background: #FBF6EC; border-radius: 10px; font-size: 15px"><strong style="color: #A5410F">Dica da Chef:</strong> congele já assados. Descongelam em 1 minuto na Air Fryer.</p>
 </article>
 </div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 36px"><a href="#planos" class="btn btn-main" style="min-width: 260px">Quero meu livro agora</a><p style="margin: 0; font-size: 14px; color: #45453F">Pagamento único · acesso pelo e-mail</p></div>
 </section>
 
 </div>
@@ -325,48 +347,40 @@ details[open] .plus{transform:rotate(45deg)}
 </section>
 
 <!-- BÔNUS -->
-<section style="background: #1F3D2B; color: #FBF6EC">
+<section style="background: radial-gradient(ellipse at top, #2C5A3E 0%, #1F3D2B 60%); color: #FBF6EC; overflow: hidden">
 <div class="wrap" style="padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 700px">
 <p class="eyebrow" style="color: #F2A65A">🎁 Incluídos nos dois planos</p>
 <h2 class="h2" style="color: #FBF6EC">3 bônus para organizar a semana</h2>
-<p style="margin: 0; font-size: 18px; color: #D8E2D2">Você não precisa pensar no que fazer nem no que comprar. Os bônus chegam junto com o livro.</p>
+<p style="margin: 0; font-size: 18px; color: #D8E2D2">Você não precisa pensar no que fazer nem no que comprar. Os bônus chegam junto com o livro, no mesmo PDF.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div style="background: #FBF6EC; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 36px rgba(0,0,0,.25)">
-<div style="background: linear-gradient(135deg, #C24E17 0%, #E07B2E 100%); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span style="background: #FBF6EC; color: #A5410F; font-size: 13px; font-weight: 800; letter-spacing: .08em; padding: 6px 12px; border-radius: 999px">BÔNUS 1</span>
-<span style="font-size: 44px; line-height: 1" aria-hidden="true">🍽️</span>
-</div>
-<div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 23px; line-height: 1.2; color: #1F3D2B">Cardápio de 30 dias</h3>
-<p style="margin: 0; font-size: 15px; color: #33332E">Um mês de refeições planejado, só com receitas do livro.</p>
-<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; color: #1F3D2B"><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #1E7A3C; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px">✓</span><span>Jantar, acompanhamento e sobremesa para cada dia</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #1E7A3C; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px">✓</span><span>Número de cada receita para achar rápido</span></li></ul>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px">
+<div class="bx reveal">
+<div class="bx-head"><div style="display: flex; flex-direction: column; gap: 6px"><span style="align-self: flex-start; background: #FBF6EC; color: #A5410F; font-size: 12px; font-weight: 800; letter-spacing: .1em; padding: 5px 11px; border-radius: 999px">BÔNUS 1</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.1; color: #fff">Cardápio de 30 dias</h3></div><span class="bx-emo" aria-hidden="true">🍽️</span></div>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<p style="margin: 0; font-size: 15px; color: #33332E">Um mês de jantares planejado, só com receitas do livro.</p>
+<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #A5410F">ESPIE POR DENTRO</p>
+<div class="bx-prev"><div class="bx-row"><span class="bx-tag">Dia 1</span><span>Filé de frango com limão · brócolis com alho · maçã assada</span></div><div class="bx-row"><span class="bx-tag">Dia 7 ⭐</span><span>Picanha em fatias · batata smash · mini cheesecake</span></div><div class="bx-row"><span class="bx-tag">Dia 9</span><span>Salmão com limão · vagem com amêndoas · cookie de banana</span></div><span style="font-size: 12px; color: #6B6B63">…e mais 27 dias</span></div>
 </div>
 </div>
-<div style="background: #FBF6EC; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 36px rgba(0,0,0,.25)">
-<div style="background: linear-gradient(135deg, #C24E17 0%, #E07B2E 100%); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span style="background: #FBF6EC; color: #A5410F; font-size: 13px; font-weight: 800; letter-spacing: .08em; padding: 6px 12px; border-radius: 999px">BÔNUS 2</span>
-<span style="font-size: 44px; line-height: 1" aria-hidden="true">🛒</span>
-</div>
-<div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 23px; line-height: 1.2; color: #1F3D2B">Lista de compras pronta</h3>
+<div class="bx reveal">
+<div class="bx-head"><div style="display: flex; flex-direction: column; gap: 6px"><span style="align-self: flex-start; background: #FBF6EC; color: #A5410F; font-size: 12px; font-weight: 800; letter-spacing: .1em; padding: 5px 11px; border-radius: 999px">BÔNUS 2</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.1; color: #fff">Lista de compras pronta</h3></div><span class="bx-emo" aria-hidden="true">🛒</span></div>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1">
 <p style="margin: 0; font-size: 15px; color: #33332E">É só levar ao mercado e ir marcando.</p>
-<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; color: #1F3D2B"><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #1E7A3C; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px">✓</span><span>Despensa básica para ter em casa</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #1E7A3C; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px">✓</span><span>Uma lista por semana, com caixinhas para marcar</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #1E7A3C; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px">✓</span><span>Separada por setor do mercado</span></li></ul>
+<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #A5410F">ESPIE POR DENTRO</p>
+<div class="bx-prev"><div class="bx-row"><span class="bx-chk on">✓</span><span>Azeite de oliva e azeite em spray</span></div><div class="bx-row"><span class="bx-chk on">✓</span><span>Páprica doce e defumada</span></div><div class="bx-row"><span class="bx-chk"></span><span>Aveia em flocos finos e grossos</span></div><div class="bx-row"><span class="bx-chk"></span><span>3 latas de grão-de-bico</span></div><span style="font-size: 12px; color: #6B6B63">Despensa + 4 listas semanais por setor</span></div>
 </div>
 </div>
-<div style="background: #FBF6EC; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 36px rgba(0,0,0,.25)">
-<div style="background: linear-gradient(135deg, #C24E17 0%, #E07B2E 100%); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span style="background: #FBF6EC; color: #A5410F; font-size: 13px; font-weight: 800; letter-spacing: .08em; padding: 6px 12px; border-radius: 999px">BÔNUS 3</span>
-<span style="font-size: 44px; line-height: 1" aria-hidden="true">❄️</span>
-</div>
-<div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 23px; line-height: 1.2; color: #1F3D2B">Guia de congelamento</h3>
+<div class="bx reveal">
+<div class="bx-head"><div style="display: flex; flex-direction: column; gap: 6px"><span style="align-self: flex-start; background: #FBF6EC; color: #A5410F; font-size: 12px; font-weight: 800; letter-spacing: .1em; padding: 5px 11px; border-radius: 999px">BÔNUS 3</span><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.1; color: #fff">Guia de congelamento</h3></div><span class="bx-emo" aria-hidden="true">❄️</span></div>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1">
 <p style="margin: 0; font-size: 15px; color: #33332E">Cozinhe uma vez e tenha comida pronta a semana toda.</p>
-<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; color: #1F3D2B"><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #1E7A3C; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px">✓</span><span>O que congelar cru ou já assado</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #1E7A3C; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px">✓</span><span>Por quanto tempo dura no freezer</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 20px; height: 20px; border-radius: 999px; background: #1E7A3C; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px">✓</span><span>Como finalizar direto do freezer</span></li></ul>
+<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #A5410F">ESPIE POR DENTRO</p>
+<div class="bx-prev"><div class="bx-row"><span class="bx-tag">3 meses</span><span>Pão de queijo cru → 180 °C, 15–18 min</span></div><div class="bx-row"><span class="bx-tag">3 meses</span><span>Coxinha crua → 200 °C, 20–22 min</span></div><div class="bx-row"><span class="bx-tag">2 meses</span><span>Muffin de banana → 160 °C, 3–4 min</span></div><span style="font-size: 12px; color: #6B6B63">21 receitas na tabela + 7 regras de ouro</span></div>
 </div>
 </div>
 </div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 8px"><a href="#planos" class="btn btn-main pulse" style="min-width: 260px">Quero meu livro agora</a><p style="margin: 0; font-size: 14px; color: #D8E2D2">Pagamento único · acesso pelo e-mail</p></div>
 </div>
 </section>
 
@@ -385,7 +399,10 @@ details[open] .plus{transform:rotate(45deg)}
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; color: #1F3D2B">Plano Completo</h3>
 <p style="margin: 4px 0 0; color: #45453F; font-size: 15px">Para variar o cardápio do dia a dia</p>
 </div>
+<p style="margin: 0; align-self: flex-start; background: #F6E6D3; color: #A5410F; font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 5px 10px; border-radius: 999px">🚀 PREÇO DE LANÇAMENTO ATÉ 25/02/2027</p>
+<p style="margin: 0; font-size: 15px; color: #45453F">A partir de 26/02/2027: <s style="font-weight: 700; color: #8A3A2A">R$ 27,90</s></p>
 <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px; line-height: 1; color: #1F3D2B">R$ 17,90</p>
+<p style="margin: -10px 0 0; font-size: 14px; font-weight: 700; color: #A5410F">Menos de R$ 0,09 por receita</p>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px">
 
 <li style="display: flex; gap: 10px"><svg style="flex: none; margin-top: 3px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3D2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>200 receitas completas em 10 capítulos</li>
@@ -410,7 +427,10 @@ details[open] .plus{transform:rotate(45deg)}
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px">Plano Premium</h3>
 <p style="margin: 4px 0 0; color: #D8D2C2; font-size: 15px">330 receitas e a semana organizada</p>
 </div>
+<p style="margin: 0; align-self: flex-start; background: #F2A65A; color: #1F3D2B; font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 5px 10px; border-radius: 999px">🚀 PREÇO DE LANÇAMENTO ATÉ 25/02/2027</p>
+<p style="margin: 0; font-size: 15px; color: #D8D2C2">A partir de 26/02/2027: <s style="font-weight: 700; color: #F8B98A">R$ 39,90</s></p>
 <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px; line-height: 1; color: #F2A65A">R$ 27,90</p>
+<p style="margin: -10px 0 0; font-size: 14px; font-weight: 700; color: #F2A65A">Menos de R$ 0,09 por receita</p>
 <p style="margin: 0; font-weight: 700; font-size: 15px; color: #FBF6EC">Tudo do Plano Completo, mais:</p>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px">
 
@@ -426,6 +446,7 @@ details[open] .plus{transform:rotate(45deg)}
 <a href="[LINK DO CHECKOUT — PLANO PREMIUM]" class="btn btn-main" style="margin-top: auto">Quero o Plano Premium</a>
 </div>
 </div>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 15px; font-weight: 600; color: #1F3D2B; text-align: center"><span>🔒 Compra segura pela plataforma de pagamento</span><span>💳 Pix ou cartão</span><span>📩 Acesso enviado para o seu e-mail</span><span>🛡️ 7 dias de garantia</span></p>
 
 <div style="overflow-x: auto; background: #fff; border: 1px solid #E6DCC8; border-radius: 16px">
 <table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px">
@@ -481,6 +502,21 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 </section>
 
+<!-- GARANTIA -->
+<div style="background: #FBF6EC">
+<section class="wrap" style="padding-top: 64px; padding-bottom: 64px">
+<div style="max-width: 760px; margin: 0 auto; background: #fff; border: 2px solid #1E7A3C; border-radius: 24px; padding: 32px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; box-shadow: 0 16px 36px rgba(31,61,43,.10)">
+<div style="flex: none; width: 112px; height: 112px; border-radius: 50%; background: #1E7A3C; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin: 0 auto; border: 5px solid #CFE6D5">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1">7</span><span style="font-size: 13px; font-weight: 800; letter-spacing: .08em">DIAS</span>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<h2 class="h2" style="font-size: clamp(26px, 3.2vw, 34px)">Garantia de 7 dias</h2>
+<p style="margin: 0; font-size: 17px; color: #33332E">Você tem 7 dias, contados da compra, para pedir o reembolso se o livro não for para você. O pedido é feito direto na plataforma de pagamento, como prevê o Código de Defesa do Consumidor para compras pela internet.</p>
+</div>
+</div>
+</section>
+</div>
+
 <!-- PERGUNTAS -->
 <div style="background: #E6EEDD">
 <section id="perguntas" class="wrap" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 24px; max-width: 860px">
@@ -521,33 +557,55 @@ details[open] .plus{transform:rotate(45deg)}
 </details>
 
 <details style="background: #fff; border: 1px solid #E6DCC8; border-radius: 14px; padding: 0 20px">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; font-weight: 700; font-size: 17px; color: #1F3D2B">Tem garantia?<svg class="plus" style="flex: none; transition: transform .2s" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C24E17" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-<p style="margin: 0 0 18px; font-size: 16px; color: #33332E">[INFORME AQUI O PRAZO DE GARANTIA OFERECIDO PELA PLATAFORMA DE PAGAMENTO]</p>
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; font-weight: 700; font-size: 17px; color: #1F3D2B">O preço vai mudar?<svg class="plus" style="flex: none; transition: transform .2s" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C24E17" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+<p style="margin: 0 0 18px; font-size: 16px; color: #33332E">Sim. R$ 17,90 e R$ 27,90 são preços de lançamento, válidos até 25/02/2027. A partir de 26/02/2027, o Plano Completo passa a custar R$ 27,90 e o Plano Premium, R$ 39,90.</p>
 </details>
 
-</div>
-<div style="display: flex; justify-content: center; padding-top: 16px">
-<a href="#planos" class="btn btn-main">Escolher meu plano</a>
+<details style="background: #fff; border: 1px solid #E6DCC8; border-radius: 14px; padding: 0 20px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; font-weight: 700; font-size: 17px; color: #1F3D2B">Tem garantia?<svg class="plus" style="flex: none; transition: transform .2s" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C24E17" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+<p style="margin: 0 0 18px; font-size: 16px; color: #33332E">Sim. Você tem 7 dias, contados da compra, para pedir o reembolso direto na plataforma de pagamento.</p>
+</details>
+
 </div>
 </section>
 
 </div>
 
+<!-- FECHAMENTO -->
+<section style="position: relative; overflow: hidden; background: linear-gradient(160deg, #C24E17 0%, #A5410F 55%, #8E2A1E 100%); color: #FFF6EA">
+<div aria-hidden="true" style="position: absolute; inset: 0; opacity: .12; font-size: 40px; line-height: 1.9; letter-spacing: 30px; word-break: break-all; pointer-events: none; padding: 10px">🍗🥦🧀🍰🥩🐟🍳🍓🍔🥕🍗🥦🧀🍰🥩🐟🍳🍓🍔🥕🍗🥦🧀🍰🥩🐟🍳🍓🍔🥕🍗🥦🧀🍰🥩🐟🍳🍓🍔🥕🍗🥦🧀🍰🥩🐟🍳🍓🍔🥕🍗🥦🧀🍰🥩🐟🍳🍓🍔🥕</div>
+<div class="wrap reveal" style="position: relative; padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .14em; color: #FFD9B0">ÚLTIMO PASSO</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -.02em; max-width: 760px">Sua Air Fryer pode fazer muito mais do que batata frita</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; width: 100%; max-width: 780px">
+<div style="background: rgba(255,246,234,.14); border: 1px solid rgba(255,246,234,.3); border-radius: 14px; padding: 14px 10px"><b style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">200</b><span style="font-size: 14px">receitas completas</span></div>
+<div style="background: rgba(255,246,234,.14); border: 1px solid rgba(255,246,234,.3); border-radius: 14px; padding: 14px 10px"><b style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">22 🎄</b><span style="font-size: 14px">receitas de Natal</span></div>
+<div style="background: rgba(255,246,234,.14); border: 1px solid rgba(255,246,234,.3); border-radius: 14px; padding: 14px 10px"><b style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">3 🎁</b><span style="font-size: 14px">bônus incluídos</span></div>
+<div style="background: rgba(255,246,234,.14); border: 1px solid rgba(255,246,234,.3); border-radius: 14px; padding: 14px 10px"><b style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">7 🛡️</b><span style="font-size: 14px">dias de garantia</span></div>
+</div>
+<p style="margin: 4px 0 0; font-size: 18px; color: #FFE9D2">A partir de <b style="color: #fff; font-size: 26px">R$ 17,90</b>, pagamento único<br><span style="font-size: 15px; color: #FFD9B0">Preço de lançamento até 25/02/2027. Depois, a partir de <s>R$ 27,90</s>.</span></p>
+<a href="#planos" class="btn pulse" style="background: #FBF6EC; color: #A5410F; min-width: 280px; font-size: 18px">Quero meu livro agora</a>
+<p style="margin: 0; font-size: 14px; color: #FFD9B0">🔒 Compra segura · 💳 Pix ou cartão · 📩 Acesso pelo e-mail</p>
+</div>
+</section>
+
 <!-- RODAPÉ -->
-<footer style="background: #1F3D2B; color: #D8D2C2; font-size: 14px">
+<footer style="background: #1F3D2B; color: #D8D2C2; font-size: 14px; border-top: 6px solid #F2A65A">
 <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-top: 40px; padding-bottom: 40px">
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #FBF6EC">Cozinha da Chef</p>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: #FBF6EC">👩‍🍳 Cozinha da Chef</p>
+<p style="margin: 0 0 6px; color: #B9C7B1">200 receitas para Air Fryer, do café da manhã à ceia de Natal.</p>
 <p style="margin: 0">[NOME OU RAZÃO SOCIAL] · [CPF OU CNPJ]</p>
 <p style="margin: 0">Contato: <a href="mailto:[SEU E-MAIL]" style="color: #F2A65A">[SEU E-MAIL]</a></p>
 </div>
 <div style="flex: 2 1 420px; display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0">Material culinário digital. Não é plano alimentar e não substitui orientação de nutricionista ou médico. "Sem adição de açúcar" não significa sem açúcar nem sem carboidratos.</p>
 <p style="margin: 0">Tempos e temperaturas são referências e variam conforme o modelo da Air Fryer. Imagens ilustrativas.</p>
-<p style="margin: 0"><a href="[LINK]" style="color: #F2A65A">Termos de uso</a> · <a href="[LINK]" style="color: #F2A65A">Política de privacidade</a></p>
+<p style="margin: 0"><a href="/termos" style="color: #F2A65A">Termos de uso</a> · <a href="/privacidade" style="color: #F2A65A">Política de privacidade</a></p>
 </div>
 </div>
 </footer>
+<div class="sticky-cta"><a href="#planos" class="btn btn-main" style="width: 100%; max-width: 420px">Quero meu livro agora</a></div>
 
 </div>
 </body>
