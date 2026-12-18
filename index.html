@@ -424,7 +424,7 @@ details[open] .plus{transform:rotate(45deg)}
 <li style="display: flex; gap: 10px"><svg style="flex: none; margin-top: 3px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3D2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>PDF para celular, tablet e computador</li>
 
 </ul>
-<a href="[LINK DO CHECKOUT — PLANO COMPLETO]" class="btn btn-ghost" style="margin-top: auto">Quero o Plano Completo</a>
+<a href="https://pay.cakto.com.br/3cyizto_1475830" class="btn btn-ghost" style="margin-top: auto">Quero o Plano Completo</a>
 </div>
 
 <div style="flex: 1 1 320px; max-width: 460px; background: #1F3D2B; color: #FBF6EC; border-radius: 20px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; position: relative; box-shadow: 0 24px 48px rgba(31,61,43,.28)">
@@ -449,7 +449,7 @@ details[open] .plus{transform:rotate(45deg)}
 <li style="display: flex; gap: 10px"><svg style="flex: none; margin-top: 3px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2A65A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Mapa das sobras e dicas para economizar</li>
 
 </ul>
-<a href="[LINK DO CHECKOUT — PLANO PREMIUM]" class="btn btn-main" style="margin-top: auto">Quero o Plano Premium</a>
+<a href="https://pay.cakto.com.br/ywmy4hf_1475897" class="btn btn-main" style="margin-top: auto">Quero o Plano Premium</a>
 </div>
 </div>
 <p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 15px; font-weight: 600; color: #1F3D2B; text-align: center"><span>🔒 Compra segura pela plataforma de pagamento</span><span>💳 Pix ou cartão</span><span>📩 Acesso enviado para o seu e-mail</span><span>🛡️ 7 dias de garantia</span></p>
@@ -614,5 +614,22 @@ details[open] .plus{transform:rotate(45deg)}
 <div class="sticky-cta"><a href="#planos" class="btn btn-main" style="width: 100%; max-width: 420px">Quero meu livro agora</a></div>
 
 </div>
+
+<script>
+// Repassa as UTMs da URL da pagina para os links de checkout (Utmify)
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var utms = new URLSearchParams();
+  params.forEach(function (value, key) {
+    if (key.indexOf("utm_") === 0 || key === "src" || key === "sck") utms.set(key, value);
+  });
+  if (!utms.toString()) return;
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function (a) {
+    var url = new URL(a.href);
+    utms.forEach(function (value, key) { url.searchParams.set(key, value); });
+    a.href = url.toString();
+  });
+})();
+</script>
 </body>
 </html>
